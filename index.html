@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Congratulations Nikki! 🎉</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;600&display=swap');
+        body { font-family: 'Kanit', sans-serif; overflow: hidden; touch-action: manipulation; }
+        .fade-in { animation: fadeIn 1s ease-out forwards; }
+        .fade-out { animation: fadeOut 1s ease-in forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes fadeOut { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.1); } }
+        .btn-grad { background-image: linear-gradient(to right, #FF512F 0%, #DD2476 51%, #FF512F 100%); transition: 0.5s; background-size: 200% auto; border: none; }
+        .btn-grad:hover { background-position: right center; }
+    </style>
+</head>
+<body class="bg-indigo-950 min-h-screen flex items-center justify-center p-6 text-white text-center relative">
+
+    <audio id="click-snd" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"></audio>
+    <audio id="cheer-snd" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3"></audio>
+    
+    <audio id="bg-music" loop preload="auto" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+    <div id="start-screen" class="z-10">
+        <div class="text-8xl mb-6 animate-bounce">🎁</div>
+        <h1 class="text-3xl font-bold mb-8 text-yellow-300">มีของขวัญมาให้แหละ..</h1>
+        <button id="start-btn" onclick="startCelebration()" class="btn-grad py-4 px-12 rounded-full font-bold text-xl shadow-2xl transform active:scale-90 transition-all cursor-pointer">
+            เปิดดูเลยนิกกี้!
+        </button>
+    </div>
+
+    <div id="content-container" class="hidden max-w-lg w-full z-10">
+        <div id="msg-1" class="hidden bg-white/10 backdrop-blur-xl border border-white/20 p-10 rounded-3xl shadow-2xl">
+            <h1 class="text-5xl font-extrabold text-yellow-400 mb-4">ยินดีด้วยคนเก่ง </h1>
+            <p class="text-xl text-gray-100 leading-relaxed">ยินดีด้วยนะนิกกี้<br> เก่งที่สุดเลยน้องรัก</p>
+            <div class="mt-6 text-sm text-gray-400 animate-pulse italic text-center">รอสักครู่ อ่านให้จบนะ...</div>
+        </div>
+
+        <div id="msg-2" class="hidden bg-white/10 backdrop-blur-xl border border-white/20 p-10 rounded-3xl shadow-2xl">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-pink-400 mb-4">ภูมิใจกับนิกกี้น้องรัก </h1>
+            <p class="text-xl text-gray-100 leading-relaxed">เก่งมากเลยนิกกี้ที่จบได้ <br> ขอให้โตไปสวยน่ารัก และ แข็งแกร่ง <br> และยิ้มไปตลอดอย่าหยุดยิ้มน่ะ</p>
+        </div>
+        
+        <div id="msg-3" class="hidden bg-white/10 backdrop-blur-xl border border-white/20 p-10 rounded-3xl shadow-2xl">
+            <h1 class="text-5xl font-extrabold text-cyan-400 mb-4">เก่งมากนิกกี้ </h1>
+            <p class="text-xl text-gray-100 leading-relaxed">อย่าลืมบังกับเพื่อนของหนูน่ะ <br> เจอที่ไหนก็ทักได้บังไม่ว่าหรอก</p>
+        </div>
+
+        <div id="msg-4" class="hidden bg-white/10 backdrop-blur-xl border border-white/20 p-10 rounded-3xl shadow-2xl">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-purple-400 mb-4">ไม่รู้จะบอกอะไรแล้ว </h1>
+            <p class="text-xl text-gray-100 leading-relaxed">อย่าเครียดกับตัวเองและสิ่งรอบข้างนะ <br> และก็ขอให้มีแต่คนรักน้องนะ</p>
+        </div>
+
+        <div id="msg-5" class="hidden bg-white/10 backdrop-blur-xl border border-white/20 p-10 rounded-3xl shadow-2xl border-2 border-yellow-400">
+            <h1 class="text-5xl font-extrabold text-yellow-400 mb-4">สุดท้ายแล้วก็ </h1>
+            <p class="text-xl text-gray-100 leading-relaxed">ยินดีที่รู้จักนิกกี้น้องรักและก็ <br> มีอะไรทักมาได้ตลอดน่ะจาก <br><span class="text-3xl font-bold text-white mt-2 block">"บังรี่ 55555"</span></p>
+            <button onclick="location.reload()" class="mt-8 text-xs text-gray-500 uppercase tracking-widest hover:text-white border border-gray-500 px-4 py-1 rounded-full">ดูอีกรอบ</button>
+        </div>
+    </div>
+
+    <script>
+        function startCelebration() {
+            const music = document.getElementById('bg-music');
+            const clickSnd = document.getElementById('click-snd');
+
+            // ลองเล่นเสียง
+            clickSnd.play().catch(e => console.log("Audio play failed"));
+            
+            // ตั้งค่าเพลงพื้นหลัง
+            music.volume = 0.4;
+            music.play().then(() => {
+                console.log("Music playing!");
+            }).catch(error => {
+                console.log("Auto-play was prevented. Trying alternative...", error);
+            });
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('content-container').classList.remove('hidden');
+            
+            showStep('msg-1'); 
+
+            // จังหวะเปลี่ยนข้อความ 7 วินาที
+            setTimeout(() => transition('msg-1', 'msg-2'), 7000);
+            setTimeout(() => transition('msg-2', 'msg-3'), 14000);
+            setTimeout(() => transition('msg-3', 'msg-4'), 21000);
+            setTimeout(() => transition('msg-4', 'msg-5'), 28000);
+        }
+
+        function showStep(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('fade-in');
+            fireConfetti();
+            const cheer = document.getElementById('cheer-snd');
+            cheer.currentTime = 0;
+            cheer.play().catch(e => {});
+        }
+
+        function transition(oldId, newId) {
+            const oldEl = document.getElementById(oldId);
+            oldEl.classList.remove('fade-in');
+            oldEl.classList.add('fade-out');
+            setTimeout(() => {
+                oldEl.classList.add('hidden');
+                showStep(newId);
+            }, 800);
+        }
+
+        function fireConfetti() {
+            var count = 150;
+            var defaults = { origin: { y: 0.7 } };
+            function fire(particleRatio, opts) {
+                confetti(Object.assign({}, defaults, opts, {
+                    particleCount: Math.floor(count * particleRatio)
+                }));
+            }
+            fire(0.25, { spread: 26, startVelocity: 55 });
+            fire(0.2, { spread: 60 });
+            fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+            fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+            fire(0.1, { spread: 120, startVelocity: 45 });
+        }
+    </script>
+</body>
+</html>
